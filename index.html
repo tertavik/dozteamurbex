@@ -387,6 +387,9 @@ html[data-glass="on"] .leaflet-control-locate a:hover{
 }
 
 
+/* Test build: login and registration are disabled */
+#authGate{display:none!important}
+#profileLogoutBtn{display:none!important}
 /* Firebase authentication gate */
 body.auth-locked > .bar, body.auth-locked > #map, body.auth-locked > #panel,
 body.auth-locked > #notice, body.auth-locked > #status { visibility:hidden; }
@@ -769,8 +772,61 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
 
 
 </style>
+
+
+
+
+
+
+
+
+<style id="doz-clans-theme-native">
+/* Clans inherit the active DOZ theme, spacing, typography and controls. */
+#clansPanel{z-index:1400;box-sizing:border-box;width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - var(--panel-top) - 14px);}
+#clansPanel .clans-scroll{box-sizing:border-box;max-height:inherit;overflow:auto;overscroll-behavior:contain;padding:18px;}
+#clansPanel .profile-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+#clansPanel .profile-panel-title{font:800 1rem/1.25 var(--ui-font),system-ui,sans-serif;color:var(--fg);}
+#clansPanel .clans-subtitle{margin-top:4px;color:var(--muted);font:500 .72rem/1.4 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .profile-close{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass-bg);color:var(--fg);}
+#clansPanel .clans-tabs{display:flex;gap:7px;margin:15px 0;padding:4px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass-bg);}
+#clansPanel .clans-tabs button{flex:1;min-width:0;min-height:40px;padding:8px 10px;border:1px solid transparent;border-radius:calc(var(--r)*.7);background:transparent;color:var(--muted);font:700 .76rem/1.2 var(--ui-font),system-ui,sans-serif;cursor:pointer;}
+#clansPanel .clans-tabs button.active{background:var(--accent-soft);color:var(--fg);border-color:var(--accent);}
+#clansPanel .clans-view{display:grid;gap:12px;min-width:0;}
+#clansPanel .clan-card{display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--glass-bg);color:var(--fg);box-shadow:0 4px 16px var(--g-shadow);}
+#clansPanel .clan-card-avatar{display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--line);border-radius:calc(var(--r)*.8);background:var(--hover);color:var(--fg);font-size:29px;}
+#clansPanel .clan-card-main{min-width:0;}
+#clansPanel .clan-card-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--fg);font:800 .9rem/1.3 var(--ui-font),system-ui,sans-serif;overflow-wrap:anywhere;}
+#clansPanel .clan-verified{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;}
+#clansPanel .clan-tag{display:inline-block;margin-top:4px;color:var(--muted);font:700 .7rem/1.2 var(--ui-font),system-ui,sans-serif;letter-spacing:.06em;}
+#clansPanel .clan-card-meta{margin-top:5px;color:var(--muted);font:500 .72rem/1.3 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-card-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;}
+#clansPanel .clan-action{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid var(--line);border-radius:calc(var(--r)*.7);background:var(--hover);color:var(--fg);font:700 .76rem/1.2 var(--ui-font),system-ui,sans-serif;cursor:pointer;}
+#clansPanel .clan-action.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+#clansPanel .clan-action.danger{border-color:#c94b55;color:var(--fg);}
+#clansPanel .clan-section-title{margin:5px 0 0;color:var(--fg);font:800 .84rem/1.3 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-member-list{display:grid;gap:8px;margin:0;}
+#clansPanel .clan-member{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:calc(var(--r)*.8);background:var(--glass-bg);color:var(--fg);text-align:left;}
+#clansPanel button.clan-member{width:100%;cursor:pointer;font:inherit;}
+#clansPanel .clan-member:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+#clansPanel .clan-member-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:calc(var(--r)*.65);background:var(--hover);font-size:21px;}
+#clansPanel .clan-member-info{display:grid;gap:3px;min-width:0;flex:1;}
+#clansPanel .clan-member-name{min-width:0;color:var(--fg);font:700 .78rem/1.3 var(--ui-font),system-ui,sans-serif;overflow-wrap:anywhere;}
+#clansPanel .clan-member-role{color:var(--muted);font:600 .66rem/1.3 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-member-open{color:var(--muted);font-size:1.1rem;}
+#clansPanel .clan-hint{margin:0;color:var(--muted);font:500 .78rem/1.55 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-form-title{color:var(--fg);font:800 .95rem/1.3 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-label{display:block;margin:12px 0 6px;color:var(--muted);font:700 .72rem/1.3 var(--ui-font),system-ui,sans-serif;}
+#clansPanel .auth-input{display:block;box-sizing:border-box;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:calc(var(--r)*.7);background:var(--hover);color:var(--fg);font:500 .86rem var(--ui-font),system-ui,sans-serif;}
+#clansPanel .clan-avatar-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:9px 0;}
+#clansPanel .clan-avatar-choice{height:44px;min-width:0;border:1px solid var(--line);border-radius:calc(var(--r)*.7);background:var(--hover);color:var(--fg);font-size:22px;cursor:pointer;}
+#clansPanel .clan-avatar-choice.selected{border:2px solid var(--accent);background:var(--accent-soft);}
+#clansPanel .clan-create-btn{width:100%;min-height:46px;margin-top:8px;}
+#clansPanel [hidden]{display:none!important;}
+#clansPanel .clan-tag,#clansPanel .clan-card-title{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
+@media(max-width:600px){#clansPanel{left:8px!important;right:8px!important;top:calc(var(--panel-top) + 2px)!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - var(--panel-top) - 14px)!important;}#clansPanel .clans-scroll{padding:14px 13px calc(16px + env(safe-area-inset-bottom,0px));}#clansPanel .clan-card{grid-template-columns:50px minmax(0,1fr);padding:12px;}#clansPanel .clan-card-avatar{width:50px;height:50px;font-size:26px;}}
+</style>
 </head>
-<body class="auth-locked">
+<body>
 
 <header class="bar">
   <h1 class="brand">DOZ TEAM URBEX</h1>
@@ -795,6 +851,9 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
       <circle cx="10.8" cy="10.8" r="6.8"/>
       <path d="m16 16 5 5"/>
     </svg>
+  </button>
+  <button id="clansBtn" class="top-action clans-top-btn" type="button" aria-label="Клани" title="Клани" aria-expanded="false" aria-controls="clansPanel">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="7" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M16 3.7a3.5 3.5 0 0 1 0 6.6"/></svg>
   </button>
   <button id="adminBtn" class="top-action" type="button" aria-label="Адмін-панель" title="Адмін-панель" aria-expanded="false" aria-controls="adminPanel" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
@@ -1046,6 +1105,33 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
   </div>
 </aside>
 
+<aside id="clansPanel" class="panel profile-panel clans-panel" hidden aria-label="Клани">
+  <div class="panel-scroll clans-scroll">
+    <div class="profile-panel-head">
+      <div><div class="profile-panel-title">Клани</div><div class="clans-subtitle">Спільноти DOZ TEAM URBEX</div></div>
+      <button type="button" id="closeClansBtn" class="profile-close" aria-label="Закрити">×</button>
+    </div>
+    <nav class="clans-tabs" aria-label="Розділи кланів">
+      <button type="button" class="active" data-clan-view="mine">Мій клан</button>
+      <button type="button" data-clan-view="all">Каталог</button>
+    </nav>
+    <section id="clansMineView" class="clans-view"></section>
+    <section id="clansAllView" class="clans-view" hidden></section>
+    <section id="clansCreateView" class="clans-view" hidden>
+      <div class="clan-form-title">Створити клан</div>
+      <p class="clan-hint">Вартість створення — 20 000 монет. ID складається з 2–5 літер.</p>
+      <label class="clan-label" for="clanNameInput">Назва клану</label>
+      <input id="clanNameInput" class="auth-input" maxlength="32" placeholder="Назва клану">
+      <label class="clan-label" for="clanTagInput">Короткий ID</label>
+      <input id="clanTagInput" class="auth-input" maxlength="5" placeholder="DOZ" autocomplete="off">
+      <label class="clan-label">Аватар</label>
+      <div id="clanAvatarGrid" class="clan-avatar-grid"></div>
+      <div id="clanCreateError" class="profile-search-status" role="alert"></div>
+      <button type="button" id="createClanBtn" class="profile-save clan-create-btn">Створити клан · 20 000</button>
+    </section>
+  </div>
+</aside>
+
 <div id="feedbackModal" class="feedback-backdrop" aria-hidden="true">
   <section class="feedback-card" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
     <div class="feedback-head"><span id="feedbackTitle" data-i18n="feedbackTitle">Зворотний зв’язок</span><button id="feedbackClose" class="feedback-close" type="button" aria-label="Закрити" data-i18n-aria="close">×</button></div>
@@ -1067,11 +1153,11 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
   <div class="progress"><i id="progressFill"></i></div>
 </div>
 
-<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
 /* Бомбосховища: [широта, довгота] або [широта, довгота, статус]
    статус: 0 = не перевірений (за замовчуванням), 1 = перевірений, 2 = закритий */
@@ -1814,29 +1900,33 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
 })();
 </script>
 <script>
-
-/* ---------- Firebase account system ---------- */
+/* Real Firebase client — DOZ TEAM URBEX */
+(()=>{
+ const firebaseConfig={
+  apiKey:"AIzaSyAz4WlNrjEAa0QUKzkHJk-L-r489amvJyE",
+  authDomain:"dozteamurbex.firebaseapp.com",
+  projectId:"dozteamurbex",
+  storageBucket:"dozteamurbex.firebasestorage.app",
+  messagingSenderId:"801429442083",
+  appId:"1:801429442083:web:1a73f64ff9d996b6f3eb96",
+  measurementId:"G-KEBW9QBQNJ"
+ };
+ if(!window.firebase){console.error('Firebase SDK не завантажився');return;}
+ if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+ window.DozFirebaseReady=true;
+})();
+</script>
+<script>
+ /* ---------- Local test account system ---------- */
 (() => {
   const tr = key => (window.DozTranslate ? window.DozTranslate(key) : key);
-  const firebaseConfig = {
-    apiKey: "AIzaSyAz4WlNrjEAa0QUKzkHJk-L-r489amvJyE",
-    authDomain: "dozteamurbex.firebaseapp.com",
-    projectId: "dozteamurbex",
-    storageBucket: "dozteamurbex.firebasestorage.app",
-    messagingSenderId: "801429442083",
-    appId: "1:801429442083:web:1a73f64ff9d996b6f3eb96",
-    measurementId: "G-KEBW9QBQNJ"
-  };
-
-  // Ініціалізуємо Firebase перед підключенням обробників кнопок.
-  if (!window.firebase || !firebase.auth) {
+  if (!window.firebase || !firebase.auth || !window.DozFirebaseReady) {
     const authGate = document.getElementById('authGate');
     const errorBox = document.getElementById('regError');
     if (errorBox) errorBox.textContent = tr('errFirebaseLoad');
     if (authGate) authGate.style.display = 'grid';
     return;
   }
-  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
 
@@ -1903,6 +1993,7 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
       profileNickEl.append(mark);
     }
     profileAvatarPreview.textContent = profileAvatarDraft;
+    document.dispatchEvent(new Event('doz-profile-rendered'));
     document.querySelectorAll('[data-profile-avatar]').forEach(b => {
       b.classList.toggle('selected', b.dataset.profileAvatar === profileAvatarDraft);
     });
@@ -2092,7 +2183,7 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
         nick.className = 'profile-search-name';
         nick.textContent = profile.nick;
         item.append(avatar, nick);
-        item.onclick = ev => { ev.stopPropagation(); window.DozGifts.open(profile.id); };
+        item.onclick = ev => { ev.stopPropagation(); window.DozProfile.openByNick(profile.nick); };
         profileSearchResults.append(item);
       });
     } catch (error) {
@@ -2107,6 +2198,34 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
     clearTimeout(profileSearchTimer);
     profileSearchTimer = setTimeout(runProfileSearch, 260);
   });
+
+  // Єдина точка відкриття профілю за ніком — використовує той самий профільний переглядач, що й пошук.
+  window.DozProfile = window.DozProfile || {};
+  window.DozProfile.openByNick = async nick => {
+    const normalized = String(nick || '').trim().toLowerCase();
+    if (!normalized || !auth.currentUser) return false;
+    try {
+      const snap = await db.collection('profiles')
+        .where('nickLower', '==', normalized)
+        .limit(1)
+        .get();
+      if (snap.empty) return false;
+      const profileId = snap.docs[0].id;
+      closeProfileSearch();
+      closeProfile();
+      if (window.DozClans?.close) window.DozClans.close();
+      const profileData=snap.docs[0].data()||{};
+      let panel=document.getElementById('publicProfilePanel');
+      if(!panel){panel=document.createElement('aside');panel.id='publicProfilePanel';panel.className='panel profile-panel';panel.hidden=true;panel.innerHTML='<div class="panel-scroll"><div class="profile-panel-head"><div class="profile-panel-title">Профіль</div><button type="button" class="profile-close" aria-label="Закрити">×</button></div><div class="profile-avatar-preview" data-public-avatar>😀</div><div class="profile-nick" data-public-nick></div></div>';document.body.append(panel);panel.querySelector('.profile-close').onclick=()=>{panel.classList.remove('is-open');setTimeout(()=>panel.hidden=true,250)};}
+      panel.querySelector('[data-public-avatar]').textContent=profileData.avatar||'😀';
+      panel.querySelector('[data-public-nick]').textContent=profileData.nick||nick;
+      panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('is-open'));
+      return true;
+    } catch (error) {
+      console.warn('Open profile by nick:', error);
+      return false;
+    }
+  };
 
   document.addEventListener('click', e => {
     if (!profileSearchPanel.hidden && !profileSearchPanel.contains(e.target) && e.target !== profileSearchBtn && !profileSearchBtn.contains(e.target)) closeProfileSearch();
@@ -2240,6 +2359,7 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
       window.DozFavorites?.setUser('guest');
       return;
     }
+    if (user.isAnonymous) { auth.signOut().catch(console.warn); return; }
     const fallback = profileFromUser(user);
     window.DozFavorites?.setUser(user.uid);
     showSignedIn(user, fallback);
@@ -2316,7 +2436,7 @@ setTimeout(translateUI);
 const price=(i,n)=>{const g=G[i];return g.a+Math.floor(((n*0.6180339887+i*0.37)%1)*(g.z-g.a+1))};
 const card=(grid,i,n)=>{const g=G[i],x=t(),c=el('div','',grid);c.className='gift-card';el('span',EM[g.b],c).className='gift-emoji';el('b',nameOf(g.n)+(n?' #'+n:''),c);el('small',x.r.split('|')[g.r],c);el('span',x.b[g.b],c);return c};
 const S=(()=>{const db=firebase.firestore(),uid=()=>firebase.auth().currentUser?.uid,W=()=>db.collection('wallets').doc(uid());
-const read=d=>({coins:d.data()?.coins??25,used:d.data()?.used??[],tr:d.data()?.tr??0}),r3=v=>Math.round(v*1000)/1000;
+const read=d=>({coins:d.data()?.coins??50000,used:d.data()?.used??[],tr:d.data()?.tr??0}),r3=v=>Math.round(v*1000)/1000;
 return{uid,
  track:()=>db.runTransaction(async tx=>{const w=read(await tx.get(W()));if(w.coins<300)throw new Error('poor');tx.set(W(),{coins:r3(w.coins-300),tr:5},{merge:true})}),
  watch:cb=>db.collection('drops').onSnapshot(q=>cb(new Set(q.docs.map(d=>+d.id))),console.warn),
@@ -2325,12 +2445,14 @@ return{uid,
  sold:async i=>new Set((await db.collection('gifts').where('i','==',i).get()).docs.map(d=>d.data().n)),
  profile:async u=>(await db.collection('profiles').doc(u).get()).data()||{nick:'?'},
  gifts:async u=>(await db.collection('gifts').where('owner','==',u).get()).docs.map(d=>d.data()),
+ spend:v=>db.runTransaction(async tx=>{const w=read(await tx.get(W()));if(w.coins<v)throw new Error('poor');tx.set(W(),{coins:r3(w.coins-v)},{merge:true})}),
  add:v=>db.runTransaction(async tx=>{const w=read(await tx.get(W()));tx.set(W(),{coins:r3(w.coins+v)},{merge:true})}),
  promo:(c,v)=>db.runTransaction(async tx=>{const w=read(await tx.get(W()));if(w.used.includes(c))throw new Error('used');tx.set(W(),{coins:r3(w.coins+v),used:[...w.used,c]},{merge:true})}),
  buy:(i,n,p)=>db.runTransaction(async tx=>{const g=db.collection('gifts').doc(i+'_'+n),w=read(await tx.get(W()));
   if((await tx.get(g)).exists)throw new Error('#'+n+' ✗');if(w.coins<p)throw new Error('poor');
   tx.set(W(),{coins:r3(w.coins-p)},{merge:true});tx.set(g,{owner:uid(),i,n,price:p,at:Date.now()})})
 }})();
+window.DozWallet={balance:()=>S.wallet(),spend:v=>S.spend(v),add:v=>S.add(v)};
 const svg=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const GIFT=svg('<path d="M4 11v10h16V11M3 7h18v4H3zM12 7v14M12 7C9 7 7 6 7 4.500S10 2 12 7c2-5 5-4 5-2.500S15 7 12 7"/>');
 const BAG=svg('<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>');
@@ -2490,5 +2612,52 @@ window.DozGifts={open,render};render();
  });
 })();
 </script>
+
+<script>
+/* DOZ clans — Firestore-backed directory and private membership. Member lists are never shown. */
+(()=>{
+ const $=id=>document.getElementById(id),db=firebase.firestore(),auth=firebase.auth();
+ const avatars=['😀','😎','🖕','🦄','❤️','💔','🤑','🤬','🤡','🥶','💩','🎭','💎','🎰','🍌'];
+ const founderNick='doz_team_urbex';let selectedAvatar='😎',view='mine',myMembership=null,clans=[];
+ const uid=()=>auth.currentUser?.uid||null;
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const normName=s=>String(s||'').trim().toLocaleLowerCase('uk-UA').replace(/\s+/g,' ');
+ const clanRef=id=>db.collection('clans').doc(String(id).toUpperCase());
+ const membershipRef=()=>db.collection('clanMemberships').doc(uid());
+ const status=(msg,bad=false)=>{const el=$('clanCreateError');if(el){el.textContent=msg;el.style.color=bad?'#f77':''}};
+ const noClan='<p class="clan-hint">Ти поки не вступив у клан.</p>';
+ function card(c,action=''){return `<article class="clan-card"><div class="clan-card-avatar">${esc(c.avatar||'😀')}</div><div class="clan-card-main"><div class="clan-card-title">${esc(c.name)} ${c.verified?'<span class="clan-verified" title="Офіційний клан">✓</span>':''}</div><div class="clan-tag">[${esc(c.id)}]</div></div>${action?`<div class="clan-card-actions">${action}</div>`:''}</article>`}
+ async function load(){if(!uid()){clans=[];myMembership=null;paint();return;}
+  const profileSnap=await db.collection('profiles').doc(uid()).get();const profile=profileSnap.data()||{};const dozRef=clanRef('DOZ');const dozSnap=await dozRef.get();if(!dozSnap.exists&&String(profile.nick||'').toLowerCase()===founderNick){await db.runTransaction(async tx=>{const fresh=await tx.get(dozRef);if(!fresh.exists){tx.set(dozRef,{id:'DOZ',name:'DOZ TEAM',nameLower:'doz team',avatar:'😎',verified:true,owner:uid(),createdAt:Date.now()});tx.set(db.collection('clanNames').doc(encodeURIComponent('doz team')),{clanId:'DOZ'});}});}
+  const [q,m]=await Promise.all([db.collection('clans').orderBy('nameLower').get(),membershipRef().get()]);
+  clans=q.docs.map(d=>({id:d.id,...d.data()}));myMembership=m.exists?m.data():null;
+  if(myMembership&&!clans.some(c=>c.id===myMembership.clanId))myMembership=null;
+  paint();
+ }
+ function renderMine(){const host=$('clansMineView');if(!myMembership){host.innerHTML=noClan;return;}const c=clans.find(x=>x.id===myMembership.clanId);host.innerHTML=c?card(c,'')+`<p class="clan-hint">Ти перебуваєш у клані [${esc(c.id)}]. Список учасників прихований.</p><button type="button" class="clan-action danger" data-leave-clan>Покинути клан</button>`:noClan;}
+ function renderAll(){const host=$('clansAllView');host.innerHTML=clans.map(c=>{const joined=myMembership?.clanId===c.id;return card(c,joined?'<span class="clan-hint">Ти вже в цьому клані</span>':`<button type="button" class="clan-action primary" data-join-clan="${esc(c.id)}">Увійти в клан</button>`)}).join('')||'<p class="clan-hint">Кланів поки немає.</p>'; }
+ function paint(){renderMine();renderAll();}
+ function setView(v){view=v;document.querySelectorAll('[data-clan-view]').forEach(b=>b.classList.toggle('active',b.dataset.clanView===v));$('clansMineView').hidden=v!=='mine';$('clansAllView').hidden=v!=='all';$('clansCreateView').hidden=v!=='create';}
+ function open(){const p=$('clansPanel');p.hidden=false;requestAnimationFrame(()=>p.classList.add('is-open'));$('clansBtn').setAttribute('aria-expanded','true');load().catch(e=>status('Не вдалося завантажити клани: '+(e.message||e),true));setView(view)}
+ function close(){const p=$('clansPanel');p.classList.remove('is-open');$('clansBtn').setAttribute('aria-expanded','false');setTimeout(()=>{if(!p.classList.contains('is-open'))p.hidden=true},250)}
+ async function join(id){if(!uid())throw Error('Спочатку увійди в акаунт.');if(myMembership)throw Error('Спочатку покинь поточний клан.');const c=clanRef(id),m=membershipRef();await db.runTransaction(async tx=>{const [cs,ms]=await Promise.all([tx.get(c),tx.get(m)]);if(!cs.exists)throw Error('Клан не знайдено.');if(ms.exists)throw Error('Ти вже перебуваєш у клані.');const profile=(await tx.get(db.collection('profiles').doc(uid()))).data()||{};tx.set(m,{uid:uid(),clanId:String(id).toUpperCase(),nick:String(profile.nick||''),joinedAt:Date.now()});});await load();document.dispatchEvent(new Event('doz-clan-membership-changed'));setView('mine');}
+ async function leave(){if(!uid())return;await membershipRef().delete();myMembership=null;paint();document.dispatchEvent(new Event('doz-clan-membership-changed'));}
+ async function create(){const name=$('clanNameInput').value.trim(),tag=$('clanTagInput').value.trim().toUpperCase();if(!name)throw Error('Вкажи назву клану.');if(!/^[A-ZА-ЯІЇЄҐ]{2,5}$/u.test(tag))throw Error('ID має містити 2–5 літер.');if(name.length>32)throw Error('Назва задовга.');if(!uid())throw Error('Спочатку увійди в акаунт.');if(myMembership)throw Error('Спочатку покинь поточний клан.');const nameKey=normName(name),c=clanRef(tag),n=db.collection('clanNames').doc(encodeURIComponent(nameKey)),m=membershipRef(),wallet=db.collection('wallets').doc(uid());await db.runTransaction(async tx=>{const [cs,ns,ms,ws,ps]=await Promise.all([tx.get(c),tx.get(n),tx.get(m),tx.get(wallet),tx.get(db.collection('profiles').doc(uid()))]);if(cs.exists)throw Error('Цей ID вже зайнятий.');if(ns.exists)throw Error('Така назва вже зайнята.');if(ms.exists)throw Error('Ти вже перебуваєш у клані.');const coins=Number(ws.data()?.coins??25);if(coins<20000)throw Error('Недостатньо монет: потрібно 20 000.');const profile=ps.data()||{};tx.set(wallet,{coins:Math.round((coins-20000)*1000)/1000},{merge:true});tx.set(c,{id:tag,name,nameLower:nameKey,avatar:selectedAvatar,verified:false,owner:uid(),createdAt:Date.now()});tx.set(n,{clanId:tag});tx.set(m,{uid:uid(),clanId:tag,nick:String(profile.nick||''),joinedAt:Date.now()});});$('clanNameInput').value='';$('clanTagInput').value='';await load();setView('mine');}
+ $('clanAvatarGrid').innerHTML=avatars.map(a=>`<button type="button" class="clan-avatar-choice ${a===selectedAvatar?'selected':''}" data-clan-avatar="${a}">${a}</button>`).join('');
+ $('clansBtn').addEventListener('click',e=>{e.stopPropagation();$('clansPanel').hidden?open():close()});$('closeClansBtn').addEventListener('click',close);
+ document.querySelectorAll('[data-clan-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.clanView)));
+ $('clanAvatarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-clan-avatar]');if(!b)return;selectedAvatar=b.dataset.clanAvatar;$('clanAvatarGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
+ $('clansPanel').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-create-view')){setView('create');return;}if(b.hasAttribute('data-join-clan')){b.disabled=true;await join(b.dataset.joinClan);return;}if(b.hasAttribute('data-leave-clan')){if(confirm('Покинути цей клан?'))await leave();return;}}catch(err){status(err.message||'Сталася помилка.',true)}finally{b.disabled=false;}});
+ $('createClanBtn').addEventListener('click',async()=>{const b=$('createClanBtn');b.disabled=true;status('Створюю клан…');try{await create();status('Клан створено.');}catch(e){status(e.message||'Не вдалося створити клан.',true)}finally{b.disabled=false}});
+ auth.onAuthStateChanged(()=>{if(!$('clansPanel').hidden)load().catch(e=>status(e.message||'Помилка завантаження',true));});
+ document.addEventListener('click',e=>{if(!$('clansPanel').hidden&&!$('clansPanel').contains(e.target)&&!$('clansBtn').contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('clansPanel').hidden)close()});
+ window.DozClans={open,close,render:load,getMyClan:()=>myMembership?.clanId||null};
+})();
+</script>
+
+<script>
+(()=>{const auth=firebase.auth(),db=firebase.firestore();let lastUid=null;async function paintTag(user){const nick=document.getElementById('profileNick');if(!nick)return;nick.querySelector('.profile-clan-tag')?.remove();if(!user||user.isAnonymous)return;try{const s=await db.collection('clanMemberships').doc(user.uid).get();if(!s.exists)return;const tag=document.createElement('span');tag.className='profile-clan-tag';tag.textContent=' ['+String(s.data().clanId||'').toUpperCase()+']';nick.append(tag);}catch(e){console.warn('Clan tag:',e)}}auth.onAuthStateChanged(user=>{lastUid=user?.uid||null;paintTag(user)});document.addEventListener('doz-profile-rendered',()=>paintTag(auth.currentUser));document.addEventListener('doz-clan-membership-changed',()=>paintTag(auth.currentUser));})();
+</script>
+<style>.profile-clan-tag{display:inline-block;margin-left:5px;padding:2px 6px;border:1px solid var(--accent);border-radius:7px;color:var(--accent);font-size:.68em;font-weight:800;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}</style>
 </body>
 </html>
