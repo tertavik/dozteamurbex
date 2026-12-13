@@ -1172,7 +1172,6 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
 <aside id="topsPanel" class="panel profile-panel tops-panel" hidden aria-label="Топи" data-i18n-aria="topsTitle">
   <div class="panel-scroll tops-scroll">
     <div class="profile-panel-head"><div><div class="profile-panel-title" data-i18n="topsTitle">Топи</div><div class="clans-subtitle" data-i18n="topsSubtitle">Рейтинг спільноти DOZ TEAM URBEX</div></div><button type="button" id="closeTopsBtn" class="profile-close" aria-label="Закрити" data-i18n-aria="close">×</button></div>
-    <div class="tops-hero"><div class="tops-hero-icon">🏆</div><div><div class="tops-hero-title" data-i18n="topsHeroTitle">Лідери DOZ TEAM</div></div><span class="tops-live-dot"></span></div>
     <nav class="tops-modes" aria-label="Рейтинг">
       <button type="button" class="active" data-top-view="coins"><span>🪙</span><b data-i18n="topByCoins">Монети</b></button>
       <button type="button" data-top-view="count"><span>🎁</span><b data-i18n="topByCount">Подарунки</b></button>
@@ -1208,6 +1207,7 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script crossorigin="anonymous" src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
 <script>
@@ -2727,7 +2727,7 @@ window.DozGifts={open,render};render();
  function score(u){if(mode==='coins')return fmt(u.coins)+' '+tr('coinsLabel');if(mode==='count')return u.count+' '+tr('topGiftCount');return fmt(u.value)+' '+tr('topGiftValue');}
  function paint(){const list=$('topsList'),podium=$('topsPodium');if(!list||!podium)return;const key=mode==='coins'?'coins':mode==='count'?'count':'value';const sorted=rows.filter(u=>Number(u[key])>0).sort((a,b)=>b[key]-a[key]||a.nick.localeCompare(b.nick));
   podium.innerHTML=sorted.slice(0,3).map((u,i)=>`<div class="podium-card ${i===0?'first':''}"><div class="podium-medal">${['🥇','🥈','🥉'][i]}</div><div class="podium-avatar">${esc(u.avatar||'😀')}</div><div class="podium-name">${esc(u.nick||'DOZ USER')}</div><div class="podium-score">${score(u)}</div><div class="podium-place">#${i+1}</div></div>`).join('');
-  list.innerHTML=sorted.slice(3,50).map((u,i)=>`<li class="top-entry"><span class="top-rank">#${i+4}</span><span class="top-avatar">${esc(u.avatar||'😀')}</span><div><div class="top-nick">${esc(u.nick||'DOZ USER')}</div><div class="top-meta">${tr('topRank')} ${i+4}</div></div><span class="top-score">${score(u)}</span></li>`).join('');
+  list.innerHTML=sorted.slice(3).map((u,i)=>`<li class="top-entry"><span class="top-rank">#${i+4}</span><span class="top-avatar">${esc(u.avatar||'😀')}</span><div><div class="top-nick">${esc(u.nick||'DOZ USER')}</div><div class="top-meta">${tr('topRank')} ${i+4}</div></div><span class="top-score">${score(u)}</span></li>`).join('');
   if(!sorted.length){podium.innerHTML='';status('topsEmpty');return;} $('topsStatus').textContent='';
  }
  async function load(){if(!auth.currentUser||auth.currentUser.isAnonymous){rows=[];status('topsLogin');paint();return;}status('topsLoading');$('topsList').innerHTML='';$('topsPodium').innerHTML='';try{
@@ -2743,6 +2743,7 @@ window.DozGifts={open,render};render();
  function close(){const p=$('topsPanel');p.classList.remove('is-open');$('topsBtn').setAttribute('aria-expanded','false');setTimeout(()=>{if(!p.classList.contains('is-open'))p.hidden=true},250);}
  $('topsBtn').addEventListener('click',e=>{e.stopPropagation();$('topsPanel').hidden?open():close()});$('closeTopsBtn').addEventListener('click',close);
  document.querySelectorAll('[data-top-view]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.topView;document.querySelectorAll('[data-top-view]').forEach(x=>x.classList.toggle('active',x===b));paint()}));
+ window.DozLeaderboardBackfill=()=>firebase.functions().httpsCallable('backfillLeaderboardBalances')();
  auth.onAuthStateChanged(user=>{syncOwnBalance(user).then(()=>{if(!$('topsPanel').hidden)load()})});addEventListener('doz-language-changed',()=>{if(!$('topsPanel').hidden)paint()});
  document.addEventListener('click',e=>{if(!$('topsPanel').hidden&&!$('topsPanel').contains(e.target)&&!$('topsBtn').contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('topsPanel').hidden)close()});
 })();
