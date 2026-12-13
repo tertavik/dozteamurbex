@@ -1114,6 +1114,7 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
     <nav class="clans-tabs" aria-label="Розділи кланів">
       <button type="button" class="active" data-clan-view="mine">Мій клан</button>
       <button type="button" data-clan-view="all">Каталог</button>
+      <button type="button" data-clan-view="create">Створити</button>
     </nav>
     <section id="clansMineView" class="clans-view"></section>
     <section id="clansAllView" class="clans-view" hidden></section>
@@ -2634,7 +2635,7 @@ window.DozGifts={open,render};render();
   if(myMembership&&!clans.some(c=>c.id===myMembership.clanId))myMembership=null;
   paint();
  }
- function renderMine(){const host=$('clansMineView');if(!myMembership){host.innerHTML=noClan;return;}const c=clans.find(x=>x.id===myMembership.clanId);host.innerHTML=c?card(c,'')+`<p class="clan-hint">Ти перебуваєш у клані [${esc(c.id)}]. Список учасників прихований.</p><button type="button" class="clan-action danger" data-leave-clan>Покинути клан</button>`:noClan;}
+ function renderMine(){const host=$('clansMineView');if(!myMembership){host.innerHTML=noClan+`<button type="button" class="clan-action primary" data-create-view>Створити власний клан · 20 000 монет</button>`;return;}const c=clans.find(x=>x.id===myMembership.clanId);host.innerHTML=c?card(c,'')+`<p class="clan-hint">Ти перебуваєш у клані [${esc(c.id)}]. Список учасників прихований.</p><button type="button" class="clan-action danger" data-leave-clan>Покинути клан</button>`:noClan;}
  function renderAll(){const host=$('clansAllView');host.innerHTML=clans.map(c=>{const joined=myMembership?.clanId===c.id;return card(c,joined?'<span class="clan-hint">Ти вже в цьому клані</span>':`<button type="button" class="clan-action primary" data-join-clan="${esc(c.id)}">Увійти в клан</button>`)}).join('')||'<p class="clan-hint">Кланів поки немає.</p>'; }
  function paint(){renderMine();renderAll();}
  function setView(v){view=v;document.querySelectorAll('[data-clan-view]').forEach(b=>b.classList.toggle('active',b.dataset.clanView===v));$('clansMineView').hidden=v!=='mine';$('clansAllView').hidden=v!=='all';$('clansCreateView').hidden=v!=='create';}
