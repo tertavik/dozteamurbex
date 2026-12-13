@@ -824,6 +824,17 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
 #clansPanel [hidden]{display:none!important;}
 #clansPanel .clan-tag,#clansPanel .clan-card-title{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;}
 @media(max-width:600px){#clansPanel{left:8px!important;right:8px!important;top:calc(var(--panel-top) + 2px)!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - var(--panel-top) - 14px)!important;}#clansPanel .clans-scroll{padding:14px 13px calc(16px + env(safe-area-inset-bottom,0px));}#clansPanel .clan-card{grid-template-columns:50px minmax(0,1fr);padding:12px;}#clansPanel .clan-card-avatar{width:50px;height:50px;font-size:26px;}}
+
+#topsPanel{z-index:1401;box-sizing:border-box;width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - var(--panel-top) - 14px);}
+#topsPanel .tops-list{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:7px;}
+#topsPanel .top-entry{display:grid;grid-template-columns:34px 38px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 10px;border:1px solid var(--line);border-radius:13px;background:var(--hover);}
+#topsPanel .top-rank{font-weight:850;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums;}
+#topsPanel .top-avatar{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--glass-bg);font-size:21px;}
+#topsPanel .top-nick{min-width:0;overflow-wrap:anywhere;font:750 .78rem/1.25 var(--ui-font),system-ui,sans-serif;}
+#topsPanel .top-meta{color:var(--muted);font:500 .66rem/1.3 var(--ui-font),system-ui,sans-serif;margin-top:3px;}
+#topsPanel .top-score{font:800 .75rem/1.2 var(--ui-font),system-ui,sans-serif;text-align:right;white-space:nowrap;}
+#topsPanel [hidden]{display:none!important;}
+@media(max-width:600px){#topsPanel{left:8px!important;right:8px!important;top:calc(var(--panel-top) + 2px)!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - var(--panel-top) - 14px)!important;}#topsPanel .tops-scroll{padding:14px 13px calc(16px + env(safe-area-inset-bottom,0px));}}
 </style>
 </head>
 <body>
@@ -851,6 +862,9 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
       <circle cx="10.8" cy="10.8" r="6.8"/>
       <path d="m16 16 5 5"/>
     </svg>
+  </button>
+  <button id="topsBtn" class="top-action" type="button" aria-label="Топи" title="Топи" data-i18n-aria="topsTitle" data-i18n-title="topsTitle" aria-expanded="false" aria-controls="topsPanel">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10l-1 8a4 4 0 0 1-8 0L7 4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg>
   </button>
   <button id="clansBtn" class="top-action clans-top-btn" type="button" aria-label="Клани" title="Клани" aria-expanded="false" aria-controls="clansPanel">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 18.5V20"/><circle cx="10" cy="7" r="3.5"/><path d="M20 20v-1.5a3.5 3.5 0 0 0-2.5-3.35M16 3.7a3.5 3.5 0 0 1 0 6.6"/></svg>
@@ -1108,28 +1122,38 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
 <aside id="clansPanel" class="panel profile-panel clans-panel" hidden aria-label="Клани">
   <div class="panel-scroll clans-scroll">
     <div class="profile-panel-head">
-      <div><div class="profile-panel-title">Клани</div><div class="clans-subtitle">Спільноти DOZ TEAM URBEX</div></div>
+      <div><div class="profile-panel-title" data-i18n="clanTitle">Клани</div><div class="clans-subtitle" data-i18n="clanSubtitle">Спільноти DOZ TEAM URBEX</div></div>
       <button type="button" id="closeClansBtn" class="profile-close" aria-label="Закрити">×</button>
     </div>
     <nav class="clans-tabs" aria-label="Розділи кланів">
-      <button type="button" class="active" data-clan-view="mine">Мій клан</button>
-      <button type="button" data-clan-view="all">Каталог</button>
-      <button type="button" data-clan-view="create">Створити</button>
+      <button type="button" class="active" data-clan-view="mine" data-i18n="clanMine">Мій клан</button>
+      <button type="button" data-clan-view="all" data-i18n="clanCatalog">Каталог</button>
+      <button type="button" data-clan-view="create" data-i18n="clanCreate">Створити</button>
     </nav>
     <section id="clansMineView" class="clans-view"></section>
     <section id="clansAllView" class="clans-view" hidden></section>
     <section id="clansCreateView" class="clans-view" hidden>
-      <div class="clan-form-title">Створити клан</div>
-      <p class="clan-hint">Вартість створення — 20 000 монет. ID складається з 2–5 літер.</p>
-      <label class="clan-label" for="clanNameInput">Назва клану</label>
+      <div class="clan-form-title" data-i18n="clanCreateTitle">Створити клан</div>
+      <p class="clan-hint" data-i18n="clanCreateHint">Вартість створення — 20 000 монет. ID складається з 2–5 літер.</p>
+      <label class="clan-label" for="clanNameInput" data-i18n="clanName">Назва клану</label>
       <input id="clanNameInput" class="auth-input" maxlength="32" placeholder="Назва клану">
-      <label class="clan-label" for="clanTagInput">Короткий ID</label>
+      <label class="clan-label" for="clanTagInput" data-i18n="clanId">Короткий ID</label>
       <input id="clanTagInput" class="auth-input" maxlength="5" placeholder="DOZ" autocomplete="off">
-      <label class="clan-label">Аватар</label>
+      <label class="clan-label" data-i18n="clanAvatar">Аватар</label>
       <div id="clanAvatarGrid" class="clan-avatar-grid"></div>
       <div id="clanCreateError" class="profile-search-status" role="alert"></div>
-      <button type="button" id="createClanBtn" class="profile-save clan-create-btn">Створити клан · 20 000</button>
+      <button type="button" id="createClanBtn" class="profile-save clan-create-btn" data-i18n="clanCreateButton">Створити клан · 20 000</button>
     </section>
+  </div>
+</aside>
+
+<aside id="topsPanel" class="panel profile-panel tops-panel" hidden aria-label="Топи" data-i18n-aria="topsTitle">
+  <div class="panel-scroll tops-scroll">
+    <div class="profile-panel-head"><div><div class="profile-panel-title" data-i18n="topsTitle">Топи</div><div class="clans-subtitle" data-i18n="topsSubtitle">Рейтинг спільноти DOZ TEAM URBEX</div></div><button type="button" id="closeTopsBtn" class="profile-close" aria-label="Закрити" data-i18n-aria="close">×</button></div>
+    <nav class="clans-tabs" aria-label="Рейтинг"><button type="button" class="active" data-top-view="count" data-i18n="topByCount">За кількістю подарунків</button><button type="button" data-top-view="value" data-i18n="topByValue">За вартістю подарунків</button></nav>
+    <p class="clan-hint" id="topsInfo" data-i18n="topsInfo">Рейтинг формується за подарунками, виданими користувачам.</p>
+    <div id="topsStatus" class="profile-search-status" role="status" data-i18n="topsLoading">Завантаження рейтингу…</div>
+    <ol id="topsList" class="tops-list"></ol>
   </div>
 </aside>
 
@@ -1302,6 +1326,7 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
     }
   };
   Object.assign(I18N.uk, {
+    topsTitle:'Топи', topsSubtitle:'Рейтинг спільноти DOZ TEAM URBEX', topByCount:'За кількістю подарунків', topByValue:'За вартістю подарунків', topsInfo:'Рейтинг формується за подарунками, виданими користувачам.', topsLoading:'Завантаження рейтингу…', topsEmpty:'Поки немає даних для рейтингу.', topsLogin:'Увійди в акаунт, щоб переглянути топи.', topsError:'Не вдалося завантажити рейтинг. Перевір доступ до подарунків у Firestore.', topGiftCount:'подарунків', topGiftValue:'у подарунках', topRank:'Місце', clanTitle:'Клани', clanSubtitle:'Спільноти DOZ TEAM URBEX', clanMine:'Мій клан', clanCatalog:'Каталог', clanCreate:'Створити', clanCreateTitle:'Створити клан', clanCreateHint:'Вартість створення — 20 000 монет. ID складається з 2–5 літер.', clanName:'Назва клану', clanId:'Короткий ID', clanAvatar:'Аватар', clanCreateButton:'Створити клан · 20 000', clanNoMembership:'Ти поки не вступив у клан.', clanCreateOwn:'Створити власний клан · 20 000 монет', clanIn:'Ти перебуваєш у клані', clanMembersHidden:'Список учасників прихований.', clanLeave:'Покинути клан', clanAlready:'Ти вже в цьому клані', clanJoin:'Увійти в клан', clanEmpty:'Кланів поки немає.', clanOfficial:'Офіційний клан', clanLeaveConfirm:'Покинути цей клан?', clanNeedName:'Вкажи назву клану.', clanBadId:'ID має містити 2–5 літер.', clanLongName:'Назва задовга.', clanNeedLogin:'Спочатку увійди в акаунт.', clanLeaveFirst:'Спочатку покинь поточний клан.', clanIdTaken:'Цей ID вже зайнятий.', clanNameTaken:'Така назва вже зайнята.', clanNoCoins:'Недостатньо монет: потрібно 20 000.', clanNotFound:'Клан не знайдено.', clanJoined:'Ти вже перебуваєш у клані.', clanCreating:'Створюю клан…', clanCreated:'Клан створено.', clanLoadError:'Не вдалося завантажити клани: ', clanGenericError:'Сталася помилка.',
     mapWarningTitle:'Увага: інформація на карті', mapWarningText:'На карті можуть бути позначені підземні об’єкти, укриття та бомбосховища. Дані з відкритих джерел можуть бути неповними, застарілими або неперевіреними. Наявність позначки не підтверджує доступність чи безпечний стан об’єкта. Під час тривоги користуйтеся офіційними вказівками служб.',
     presetGta6:'GTA VI · Вайс-Сіті', presetTikTok:'TikTok', presetNewYear:'Новий рік', presetCyberpunk:'Cyberpunk 2077', presetChernobyl:'Чорнобиль', presetXP:'Windows XP', presetNothing:'Nothing OS', presetAutumn:'Осінь', presetMinecraft:'Minecraft', presetVHS:'VHS 1990', themeCategoryGames:'Ігри', themeCategoryOS:'Операційні системи', themeCategorySites:'Сайти та соцмережі', themeCategoryOther:'Інше', themeCategoryAuthors:'Авторські', themeAuthorsNote:'У назвах тем вказаний TikTok-нік їхніх авторів'
   });
@@ -1312,6 +1337,12 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
   Object.assign(I18N.en, {
     mapWarningTitle:'Map information notice', mapWarningText:'The map may show underground sites, shelters and bomb shelters. Open-source data may be incomplete, outdated or unverified. A marker does not confirm that a site is accessible or safe. During an air raid alert, follow official instructions from local authorities.',
     presetGta6:'GTA VI · Vice City', presetTikTok:'TikTok', presetNewYear:'New Year', presetCyberpunk:'Cyberpunk 2077', presetChernobyl:'Chernobyl', presetXP:'Windows XP', presetNothing:'Nothing OS', presetAutumn:'Autumn', presetMinecraft:'Minecraft', presetVHS:'VHS 1990', themeCategoryGames:'Games', themeCategoryOS:'Operating systems', themeCategorySites:'Websites & social', themeCategoryOther:'Other', themeCategoryAuthors:'By creators', themeAuthorsNote:'Theme names show the TikTok handle of their creator'
+  });
+  Object.assign(I18N.ru, {
+    topsTitle:'Топы', topsSubtitle:'Рейтинг сообщества DOZ TEAM URBEX', topByCount:'По количеству подарков', topByValue:'По стоимости подарков', topsInfo:'Рейтинг составлен по подаркам, выданным пользователям.', topsLoading:'Загрузка рейтинга…', topsEmpty:'Пока нет данных для рейтинга.', topsLogin:'Войди в аккаунт, чтобы посмотреть топы.', topsError:'Не удалось загрузить рейтинг. Проверь доступ к подаркам в Firestore.', topGiftCount:'подарков', topGiftValue:'в подарках', topRank:'Место', clanTitle:'Кланы', clanSubtitle:'Сообщества DOZ TEAM URBEX', clanMine:'Мой клан', clanCatalog:'Каталог', clanCreate:'Создать', clanCreateTitle:'Создать клан', clanCreateHint:'Создание стоит 20 000 монет. ID состоит из 2–5 букв.', clanName:'Название клана', clanId:'Короткий ID', clanAvatar:'Аватар', clanCreateButton:'Создать клан · 20 000', clanNoMembership:'Ты пока не вступил в клан.', clanCreateOwn:'Создать свой клан · 20 000 монет', clanIn:'Ты состоишь в клане', clanMembersHidden:'Список участников скрыт.', clanLeave:'Покинуть клан', clanAlready:'Ты уже в этом клане', clanJoin:'Вступить в клан', clanEmpty:'Кланов пока нет.', clanOfficial:'Официальный клан', clanLeaveConfirm:'Покинуть этот клан?', clanNeedName:'Укажи название клана.', clanBadId:'ID должен содержать 2–5 букв.', clanLongName:'Название слишком длинное.', clanNeedLogin:'Сначала войди в аккаунт.', clanLeaveFirst:'Сначала покинь текущий клан.', clanIdTaken:'Этот ID уже занят.', clanNameTaken:'Это название уже занято.', clanNoCoins:'Недостаточно монет: нужно 20 000.', clanNotFound:'Клан не найден.', clanJoined:'Ты уже состоишь в клане.', clanCreating:'Создаю клан…', clanCreated:'Клан создан.', clanLoadError:'Не удалось загрузить кланы: ', clanGenericError:'Произошла ошибка.'
+  });
+  Object.assign(I18N.en, {
+    topsTitle:'Top', topsSubtitle:'DOZ TEAM URBEX community leaderboard', topByCount:'By gift count', topByValue:'By gift value', topsInfo:'Rankings are based on gifts issued to users.', topsLoading:'Loading leaderboard…', topsEmpty:'There is no leaderboard data yet.', topsLogin:'Sign in to view the leaderboard.', topsError:'Could not load the leaderboard. Check Firestore gift read access.', topGiftCount:'gifts', topGiftValue:'in gifts', topRank:'Rank', clanTitle:'Clans', clanSubtitle:'DOZ TEAM URBEX communities', clanMine:'My clan', clanCatalog:'Directory', clanCreate:'Create', clanCreateTitle:'Create a clan', clanCreateHint:'Creating a clan costs 20,000 coins. ID must contain 2–5 letters.', clanName:'Clan name', clanId:'Short ID', clanAvatar:'Avatar', clanCreateButton:'Create clan · 20,000', clanNoMembership:'You have not joined a clan yet.', clanCreateOwn:'Create your own clan · 20,000 coins', clanIn:'You are in the clan', clanMembersHidden:'Member list is hidden.', clanLeave:'Leave clan', clanAlready:'You are already in this clan', clanJoin:'Join clan', clanEmpty:'There are no clans yet.', clanOfficial:'Official clan', clanLeaveConfirm:'Leave this clan?', clanNeedName:'Enter a clan name.', clanBadId:'ID must contain 2–5 letters.', clanLongName:'Clan name is too long.', clanNeedLogin:'Please sign in first.', clanLeaveFirst:'Leave your current clan first.', clanIdTaken:'This ID is already taken.', clanNameTaken:'This name is already taken.', clanNoCoins:'Not enough coins: 20,000 required.', clanNotFound:'Clan not found.', clanJoined:'You are already in a clan.', clanCreating:'Creating clan…', clanCreated:'Clan created.', clanLoadError:'Could not load clans: ', clanGenericError:'Something went wrong.'
   });
   const STATUS_COLORS = ['#ff6a2b', '#2fbf6b', '#e5484d'];
 
@@ -1333,6 +1364,7 @@ const SHELTERS=[[47.86661,31.57518],[51.87143,32.598782],[50.036412,36.226254],[
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
   const T = k => (I18N[state.lang] && I18N[state.lang][k] !== undefined) ? I18N[state.lang][k] : (I18N.ru[k] !== undefined ? I18N.ru[k] : k);
   window.DozTranslate = T;
+  window.DozT = T;
 
 
   /* ---------- спокойные системные звуки интерфейса ---------- */
@@ -2617,7 +2649,7 @@ window.DozGifts={open,render};render();
 <script>
 /* DOZ clans — Firestore-backed directory and private membership. Member lists are never shown. */
 (()=>{
- const $=id=>document.getElementById(id),db=firebase.firestore(),auth=firebase.auth();
+ const $=id=>document.getElementById(id),db=firebase.firestore(),auth=firebase.auth(),tr=k=>(window.DozT?window.DozT(k):k);
  const avatars=['😀','😎','🖕','🦄','❤️','💔','🤑','🤬','🤡','🥶','💩','🎭','💎','🎰','🍌'];
  const founderNick='doz_team_urbex';let selectedAvatar='😎',view='mine',myMembership=null,clans=[];
  const uid=()=>auth.currentUser?.uid||null;
@@ -2626,8 +2658,8 @@ window.DozGifts={open,render};render();
  const clanRef=id=>db.collection('clans').doc(String(id).toUpperCase());
  const membershipRef=()=>db.collection('clanMemberships').doc(uid());
  const status=(msg,bad=false)=>{const el=$('clanCreateError');if(el){el.textContent=msg;el.style.color=bad?'#f77':''}};
- const noClan='<p class="clan-hint">Ти поки не вступив у клан.</p>';
- function card(c,action=''){return `<article class="clan-card"><div class="clan-card-avatar">${esc(c.avatar||'😀')}</div><div class="clan-card-main"><div class="clan-card-title">${esc(c.name)} ${c.verified?'<span class="clan-verified" title="Офіційний клан">✓</span>':''}</div><div class="clan-tag">[${esc(c.id)}]</div></div>${action?`<div class="clan-card-actions">${action}</div>`:''}</article>`}
+ const noClan=()=>`<p class="clan-hint">${tr('clanNoMembership')}</p>`;
+ function card(c,action=''){return `<article class="clan-card"><div class="clan-card-avatar">${esc(c.avatar||'😀')}</div><div class="clan-card-main"><div class="clan-card-title">${esc(c.name)} ${c.verified?`<span class="clan-verified" title="${tr('clanOfficial')}">✓</span>`:''}</div><div class="clan-tag">[${esc(c.id)}]</div></div>${action?`<div class="clan-card-actions">${action}</div>`:''}</article>`}
  async function load(){if(!uid()){clans=[];myMembership=null;paint();return;}
   const profileSnap=await db.collection('profiles').doc(uid()).get();const profile=profileSnap.data()||{};const dozRef=clanRef('DOZ');const dozSnap=await dozRef.get();if(!dozSnap.exists&&String(profile.nick||'').toLowerCase()===founderNick){await db.runTransaction(async tx=>{const fresh=await tx.get(dozRef);if(!fresh.exists){tx.set(dozRef,{id:'DOZ',name:'DOZ TEAM',nameLower:'doz team',avatar:'😎',verified:true,owner:uid(),createdAt:Date.now()});tx.set(db.collection('clanNames').doc(encodeURIComponent('doz team')),{clanId:'DOZ'});}});}
   const [q,m]=await Promise.all([db.collection('clans').orderBy('nameLower').get(),membershipRef().get()]);
@@ -2635,24 +2667,43 @@ window.DozGifts={open,render};render();
   if(myMembership&&!clans.some(c=>c.id===myMembership.clanId))myMembership=null;
   paint();
  }
- function renderMine(){const host=$('clansMineView');if(!myMembership){host.innerHTML=noClan+`<button type="button" class="clan-action primary" data-create-view>Створити власний клан · 20 000 монет</button>`;return;}const c=clans.find(x=>x.id===myMembership.clanId);host.innerHTML=c?card(c,'')+`<p class="clan-hint">Ти перебуваєш у клані [${esc(c.id)}]. Список учасників прихований.</p><button type="button" class="clan-action danger" data-leave-clan>Покинути клан</button>`:noClan;}
- function renderAll(){const host=$('clansAllView');host.innerHTML=clans.map(c=>{const joined=myMembership?.clanId===c.id;return card(c,joined?'<span class="clan-hint">Ти вже в цьому клані</span>':`<button type="button" class="clan-action primary" data-join-clan="${esc(c.id)}">Увійти в клан</button>`)}).join('')||'<p class="clan-hint">Кланів поки немає.</p>'; }
+ function renderMine(){const host=$('clansMineView');if(!myMembership){host.innerHTML=noClan()+`<button type="button" class="clan-action primary" data-create-view>${tr('clanCreateOwn')}</button>`;return;}const c=clans.find(x=>x.id===myMembership.clanId);host.innerHTML=c?card(c,'')+`<p class="clan-hint">${tr('clanIn')} [${esc(c.id)}]. ${tr('clanMembersHidden')}</p><button type="button" class="clan-action danger" data-leave-clan>${tr('clanLeave')}</button>`:noClan();}
+ function renderAll(){const host=$('clansAllView');host.innerHTML=clans.map(c=>{const joined=myMembership?.clanId===c.id;return card(c,joined?`<span class="clan-hint">${tr('clanAlready')}</span>`:`<button type="button" class="clan-action primary" data-join-clan="${esc(c.id)}">${tr('clanJoin')}</button>`)}).join('')||`<p class="clan-hint">${tr('clanEmpty')}</p>`; }
  function paint(){renderMine();renderAll();}
  function setView(v){view=v;document.querySelectorAll('[data-clan-view]').forEach(b=>b.classList.toggle('active',b.dataset.clanView===v));$('clansMineView').hidden=v!=='mine';$('clansAllView').hidden=v!=='all';$('clansCreateView').hidden=v!=='create';}
- function open(){const p=$('clansPanel');p.hidden=false;requestAnimationFrame(()=>p.classList.add('is-open'));$('clansBtn').setAttribute('aria-expanded','true');load().catch(e=>status('Не вдалося завантажити клани: '+(e.message||e),true));setView(view)}
+ function open(){const p=$('clansPanel');p.hidden=false;requestAnimationFrame(()=>p.classList.add('is-open'));$('clansBtn').setAttribute('aria-expanded','true');load().catch(e=>status(tr('clanLoadError')+(e.message||e),true));setView(view)}
  function close(){const p=$('clansPanel');p.classList.remove('is-open');$('clansBtn').setAttribute('aria-expanded','false');setTimeout(()=>{if(!p.classList.contains('is-open'))p.hidden=true},250)}
- async function join(id){if(!uid())throw Error('Спочатку увійди в акаунт.');if(myMembership)throw Error('Спочатку покинь поточний клан.');const c=clanRef(id),m=membershipRef();await db.runTransaction(async tx=>{const [cs,ms]=await Promise.all([tx.get(c),tx.get(m)]);if(!cs.exists)throw Error('Клан не знайдено.');if(ms.exists)throw Error('Ти вже перебуваєш у клані.');const profile=(await tx.get(db.collection('profiles').doc(uid()))).data()||{};tx.set(m,{uid:uid(),clanId:String(id).toUpperCase(),nick:String(profile.nick||''),joinedAt:Date.now()});});await load();document.dispatchEvent(new Event('doz-clan-membership-changed'));setView('mine');}
+ async function join(id){if(!uid())throw Error(tr('clanNeedLogin'));if(myMembership)throw Error(tr('clanLeaveFirst'));const c=clanRef(id),m=membershipRef();await db.runTransaction(async tx=>{const [cs,ms]=await Promise.all([tx.get(c),tx.get(m)]);if(!cs.exists)throw Error(tr('clanNotFound'));if(ms.exists)throw Error(tr('clanJoined'));const profile=(await tx.get(db.collection('profiles').doc(uid()))).data()||{};tx.set(m,{uid:uid(),clanId:String(id).toUpperCase(),nick:String(profile.nick||''),joinedAt:Date.now()});});await load();document.dispatchEvent(new Event('doz-clan-membership-changed'));setView('mine');}
  async function leave(){if(!uid())return;await membershipRef().delete();myMembership=null;paint();document.dispatchEvent(new Event('doz-clan-membership-changed'));}
- async function create(){const name=$('clanNameInput').value.trim(),tag=$('clanTagInput').value.trim().toUpperCase();if(!name)throw Error('Вкажи назву клану.');if(!/^[A-ZА-ЯІЇЄҐ]{2,5}$/u.test(tag))throw Error('ID має містити 2–5 літер.');if(name.length>32)throw Error('Назва задовга.');if(!uid())throw Error('Спочатку увійди в акаунт.');if(myMembership)throw Error('Спочатку покинь поточний клан.');const nameKey=normName(name),c=clanRef(tag),n=db.collection('clanNames').doc(encodeURIComponent(nameKey)),m=membershipRef(),wallet=db.collection('wallets').doc(uid());await db.runTransaction(async tx=>{const [cs,ns,ms,ws,ps]=await Promise.all([tx.get(c),tx.get(n),tx.get(m),tx.get(wallet),tx.get(db.collection('profiles').doc(uid()))]);if(cs.exists)throw Error('Цей ID вже зайнятий.');if(ns.exists)throw Error('Така назва вже зайнята.');if(ms.exists)throw Error('Ти вже перебуваєш у клані.');const coins=Number(ws.data()?.coins??25);if(coins<20000)throw Error('Недостатньо монет: потрібно 20 000.');const profile=ps.data()||{};tx.set(wallet,{coins:Math.round((coins-20000)*1000)/1000},{merge:true});tx.set(c,{id:tag,name,nameLower:nameKey,avatar:selectedAvatar,verified:false,owner:uid(),createdAt:Date.now()});tx.set(n,{clanId:tag});tx.set(m,{uid:uid(),clanId:tag,nick:String(profile.nick||''),joinedAt:Date.now()});});$('clanNameInput').value='';$('clanTagInput').value='';await load();setView('mine');}
+ async function create(){const name=$('clanNameInput').value.trim(),tag=$('clanTagInput').value.trim().toUpperCase();if(!name)throw Error(tr('clanNeedName'));if(!/^[A-ZА-ЯІЇЄҐ]{2,5}$/u.test(tag))throw Error(tr('clanBadId'));if(name.length>32)throw Error(tr('clanLongName'));if(!uid())throw Error(tr('clanNeedLogin'));if(myMembership)throw Error(tr('clanLeaveFirst'));const nameKey=normName(name),c=clanRef(tag),n=db.collection('clanNames').doc(encodeURIComponent(nameKey)),m=membershipRef(),wallet=db.collection('wallets').doc(uid());await db.runTransaction(async tx=>{const [cs,ns,ms,ws,ps]=await Promise.all([tx.get(c),tx.get(n),tx.get(m),tx.get(wallet),tx.get(db.collection('profiles').doc(uid()))]);if(cs.exists)throw Error(tr('clanIdTaken'));if(ns.exists)throw Error(tr('clanNameTaken'));if(ms.exists)throw Error(tr('clanJoined'));const coins=Number(ws.data()?.coins??25);if(coins<20000)throw Error(tr('clanNoCoins'));const profile=ps.data()||{};tx.set(wallet,{coins:Math.round((coins-20000)*1000)/1000},{merge:true});tx.set(c,{id:tag,name,nameLower:nameKey,avatar:selectedAvatar,verified:false,owner:uid(),createdAt:Date.now()});tx.set(n,{clanId:tag});tx.set(m,{uid:uid(),clanId:tag,nick:String(profile.nick||''),joinedAt:Date.now()});});$('clanNameInput').value='';$('clanTagInput').value='';await load();setView('mine');}
  $('clanAvatarGrid').innerHTML=avatars.map(a=>`<button type="button" class="clan-avatar-choice ${a===selectedAvatar?'selected':''}" data-clan-avatar="${a}">${a}</button>`).join('');
  $('clansBtn').addEventListener('click',e=>{e.stopPropagation();$('clansPanel').hidden?open():close()});$('closeClansBtn').addEventListener('click',close);
  document.querySelectorAll('[data-clan-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.clanView)));
  $('clanAvatarGrid').addEventListener('click',e=>{const b=e.target.closest('[data-clan-avatar]');if(!b)return;selectedAvatar=b.dataset.clanAvatar;$('clanAvatarGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b))});
- $('clansPanel').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-create-view')){setView('create');return;}if(b.hasAttribute('data-join-clan')){b.disabled=true;await join(b.dataset.joinClan);return;}if(b.hasAttribute('data-leave-clan')){if(confirm('Покинути цей клан?'))await leave();return;}}catch(err){status(err.message||'Сталася помилка.',true)}finally{b.disabled=false;}});
- $('createClanBtn').addEventListener('click',async()=>{const b=$('createClanBtn');b.disabled=true;status('Створюю клан…');try{await create();status('Клан створено.');}catch(e){status(e.message||'Не вдалося створити клан.',true)}finally{b.disabled=false}});
- auth.onAuthStateChanged(()=>{if(!$('clansPanel').hidden)load().catch(e=>status(e.message||'Помилка завантаження',true));});
+ $('clansPanel').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{if(b.hasAttribute('data-create-view')){setView('create');return;}if(b.hasAttribute('data-join-clan')){b.disabled=true;await join(b.dataset.joinClan);return;}if(b.hasAttribute('data-leave-clan')){if(confirm(tr('clanLeaveConfirm')))await leave();return;}}catch(err){status(err.message||tr('clanGenericError'),true)}finally{b.disabled=false;}});
+ $('createClanBtn').addEventListener('click',async()=>{const b=$('createClanBtn');b.disabled=true;status(tr('clanCreating'));try{await create();status(tr('clanCreated'));}catch(e){status(e.message||tr('clanGenericError'),true)}finally{b.disabled=false}});
+ auth.onAuthStateChanged(()=>{if(!$('clansPanel').hidden)load().catch(e=>status(e.message||tr('clanGenericError'),true));});
+ addEventListener('doz-language-changed',()=>{paint();setView(view)});
  document.addEventListener('click',e=>{if(!$('clansPanel').hidden&&!$('clansPanel').contains(e.target)&&!$('clansBtn').contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('clansPanel').hidden)close()});
  window.DozClans={open,close,render:load,getMyClan:()=>myMembership?.clanId||null};
+})();
+</script>
+
+<script>
+/* DOZ leaderboard: public ranking based on gifts issued to user profiles. */
+(()=>{
+ const $=id=>document.getElementById(id),db=firebase.firestore(),auth=firebase.auth(),tr=k=>(window.DozT?window.DozT(k):k);
+ let mode='count',rows=[];
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function status(k){$('topsStatus').textContent=tr(k);}
+ function paint(){const list=$('topsList');if(!list)return;const key=mode==='count'?'count':'value';const sorted=[...rows].sort((a,b)=>b[key]-a[key]||a.nick.localeCompare(b.nick));list.innerHTML=sorted.slice(0,50).map((u,i)=>`<li class="top-entry"><span class="top-rank">#${i+1}</span><span class="top-avatar">${esc(u.avatar||'😀')}</span><div><div class="top-nick">${esc(u.nick||'DOZ USER')}</div><div class="top-meta">${tr('topRank')} ${i+1}</div></div><span class="top-score">${mode==='count'?u.count+' '+tr('topGiftCount'):Math.round(u.value).toLocaleString()+' '+tr('topGiftValue')}</span></li>`).join('');if(!sorted.length){status('topsEmpty');return;} $('topsStatus').textContent='';}
+ async function load(){if(!auth.currentUser||auth.currentUser.isAnonymous){rows=[];status('topsLogin');paint();return;}status('topsLoading');$('topsList').innerHTML='';try{const [snap,profileSnap]=await Promise.all([db.collection('gifts').get(),db.collection('profiles').get()]),agg=new Map(),profiles=new Map(profileSnap.docs.map(d=>[d.id,d.data()||{}]));snap.forEach(d=>{const g=d.data()||{},owner=String(g.owner||'');if(!owner)return;const a=agg.get(owner)||{uid:owner,count:0,value:0};a.count++;a.value+=Math.max(0,Number(g.price)||0);agg.set(owner,a)});rows=[...agg.values()].map(a=>{const p=profiles.get(a.uid)||{};return{uid:a.uid,nick:p.nick||'DOZ USER',avatar:p.avatar||'😀',count:a.count,value:a.value}});paint();}catch(e){console.warn('Leaderboard:',e);status('topsError');}}
+ function open(){const p=$('topsPanel');p.hidden=false;requestAnimationFrame(()=>p.classList.add('is-open'));$('topsBtn').setAttribute('aria-expanded','true');load();}
+ function close(){const p=$('topsPanel');p.classList.remove('is-open');$('topsBtn').setAttribute('aria-expanded','false');setTimeout(()=>{if(!p.classList.contains('is-open'))p.hidden=true},250);}
+ $('topsBtn').addEventListener('click',e=>{e.stopPropagation();$('topsPanel').hidden?open():close()});$('closeTopsBtn').addEventListener('click',close);
+ document.querySelectorAll('[data-top-view]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.topView;document.querySelectorAll('[data-top-view]').forEach(x=>x.classList.toggle('active',x===b));paint()}));
+ auth.onAuthStateChanged(()=>{if(!$('topsPanel').hidden)load()});addEventListener('doz-language-changed',()=>{if(!$('topsPanel').hidden){$('topsInfo').textContent=tr('topsInfo');paint();}});
+ document.addEventListener('click',e=>{if(!$('topsPanel').hidden&&!$('topsPanel').contains(e.target)&&!$('topsBtn').contains(e.target))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('topsPanel').hidden)close()});
 })();
 </script>
 
