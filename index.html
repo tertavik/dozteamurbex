@@ -796,6 +796,9 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
       <path d="m16 16 5 5"/>
     </svg>
   </button>
+  <button id="adminBtn" class="top-action" type="button" aria-label="Адмін-панель" title="Адмін-панель" aria-expanded="false" aria-controls="adminPanel" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></svg>
+  </button>
 </header>
 
 
@@ -1022,6 +1025,24 @@ body :is(.opt input:checked + span,.seg input:checked + span){box-shadow:inset 0
     </div>
     <div id="profileSearchStatus" class="profile-search-status" data-i18n="searchMinChars">Введи щонайменше 2 символи</div>
     <div id="profileSearchResults" class="profile-search-results" aria-live="polite"></div>
+  </div>
+</aside>
+
+<aside id="adminPanel" class="panel profile-panel admin-panel" hidden aria-label="Адмін-панель">
+  <div class="panel-scroll admin-scroll">
+    <div class="profile-panel-head"><div class="profile-panel-title">Адмін-панель</div><button type="button" id="closeAdminBtn" class="profile-close" aria-label="Закрити">×</button></div>
+    <p class="profile-search-status">Пошук користувача та керування його монетами й подарунками.</p>
+    <label class="profile-search-label" for="adminSearchInput">Знайти користувача</label>
+    <div class="profile-search-field"><input id="adminSearchInput" type="search" maxlength="24" autocomplete="off" placeholder="Введи нікнейм..." spellcheck="false"></div>
+    <div id="adminSearchStatus" class="profile-search-status">Введи щонайменше 2 символи</div>
+    <div id="adminSearchResults" class="profile-search-results"></div>
+    <section id="adminTargetBox" class="admin-target" hidden>
+      <div class="group-title">Обраний користувач</div><div id="adminTargetName" class="profile-search-result"></div>
+      <div class="admin-action-block"><label class="profile-search-label" for="adminCoinsInput">Видати монети</label><div class="admin-inline"><input id="adminCoinsInput" class="auth-input" type="number" min="0.001" max="1000000000" step="0.001" value="100"><button id="adminGiveCoinsBtn" class="profile-save" type="button">Видати</button></div></div>
+      <div class="admin-action-block"><label class="profile-search-label" for="adminGiftSelect">Видати подарунок</label><select id="adminGiftSelect" class="auth-input"></select><div class="admin-inline"><input id="adminGiftCount" class="auth-input" type="number" min="1" max="100" step="1" value="1" aria-label="Кількість подарунків"><button id="adminGiveGiftBtn" class="profile-save" type="button">Видати подарунок</button></div></div>
+      <div id="adminActionStatus" class="profile-search-status" role="status"></div>
+    </section>
+    <div id="adminAccessError" class="profile-search-status" role="alert" hidden></div>
   </div>
 </aside>
 
@@ -2256,6 +2277,7 @@ const RAW=`0:ГП-5,60-160,c;Подсумок ГП-5,20-100,s
 4:КИП-5,700-780,i;ПРВ-У,600-750,m;ШР-2,650-780,p;UNIX 6100,1000-1200,r;UNIX 5100,1000-1100,r;Artirus Y,900-1100,r;ШМ-2012,630-750,r;МТ-213,900-1200,c
 5:Кремний-2Б,7000-10000,x;МБ-1-80 (ПНВ),6000-10000,x;МБ-1-80 (Шершень),7500-11000,x;МБ-1-80 (Соболь),7500-10000,x;Кремний-1БК,8000-15000,x;Пришелец,6000-10000,x;МБ-1-80 (Муха),8000-13000,x;Б-1,10000-15000,x;МБ-1-80 (Когерент),8000-10000,x;Сангур Е,11000-15500,x;Сангур И,12000-16000,x;МБ-1-80 (Ягель),20000-30000,x;Тундра,35000-50000,x`;
 const G=RAW.split('\n').flatMap(l=>{const[r,s]=l.split(':');return s.split(';').map(x=>{const[n,p,b]=x.split(',');const[a,z]=p.split('-').map(Number);return{n,a,z,b,r:+r}})});
+window.DozGiftsCatalog=G.map((g,i)=>({i,n:g.n,b:g.b,r:g.r}));
 const C=['#999','#3b9cff','#a855f7','#f59e0b','#ef4444','#14b8a6'];
 const L_={
 uk:{gifts:'Подарунки',mine:'Мої',openG:'Відкрити',back:'Назад',buy:'Купити',empty:'Подарунків ще немає',coins:'монет',daily:'+500 за день',poor:'Не вистачає монет',err:'Помилка: ',login:'Спочатку увійди в акаунт',r:'Звичайний|Рідкісний|Епічний|Легендарний|Божественний|Неорганіка і Борщов',b:{c:'Цивільний протигаз',m:'Військовий протигаз',k:'Дитячий протигаз',i:'Ізолювальний протигаз',a:'Аптечка',s:'Захисне спорядження',p:'Промисловий протигаз',r:'Сучасна маска',x:'Колекційна рідкість'}},
@@ -2388,6 +2410,84 @@ document.addEventListener('click',e=>{if(!m.hidden&&e.isTrusted)close()});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('doz-language-changed',render);
 window.DozGifts={open,render};render();
+})();
+</script>
+<style>
+.admin-panel .admin-scroll{padding:14px 16px 18px}
+.admin-panel .admin-action-block{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.admin-panel .admin-inline{display:flex;gap:8px;align-items:center;margin-top:6px}
+.admin-panel .admin-inline .auth-input{min-width:0;flex:1;width:100%;box-sizing:border-box}
+.admin-panel .admin-inline .profile-save{width:auto;white-space:nowrap;margin:0}
+.admin-panel select.auth-input{width:100%;margin-top:6px}
+.admin-panel .admin-target{margin-top:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--hover)}
+.admin-panel .admin-target .profile-search-result{cursor:default}
+#adminBtn[hidden]{display:none!important}
+</style>
+<script>
+/* Separate admin tab: visible when the signed-in profile is DOZ_TEAM_URBEX. */
+(()=>{
+ const auth=firebase.auth(),db=firebase.firestore();
+ const btn=document.getElementById('adminBtn'),panel=document.getElementById('adminPanel');
+ const closeBtn=document.getElementById('closeAdminBtn'),search=document.getElementById('adminSearchInput');
+ const status=document.getElementById('adminSearchStatus'),results=document.getElementById('adminSearchResults');
+ const targetBox=document.getElementById('adminTargetBox'),targetName=document.getElementById('adminTargetName');
+ const coinsInput=document.getElementById('adminCoinsInput'),giftSelect=document.getElementById('adminGiftSelect'),giftCount=document.getElementById('adminGiftCount');
+ const giveCoins=document.getElementById('adminGiveCoinsBtn'),giveGift=document.getElementById('adminGiveGiftBtn');
+ const actionStatus=document.getElementById('adminActionStatus'),accessError=document.getElementById('adminAccessError');
+ let adminUid=null,selected=null,searchTimer=0,requestNo=0;
+ const setStatus=(el,msg,bad=false)=>{el.textContent=msg;el.style.color=bad?'#ef7777':''};
+ const close=()=>{panel.classList.remove('is-open');btn.setAttribute('aria-expanded','false');setTimeout(()=>{if(!panel.classList.contains('is-open'))panel.hidden=true},300)};
+ const hide=()=>{btn.hidden=true;adminUid=null;selected=null;if(!panel.hidden)close()};
+ function open(){if(!adminUid)return;document.getElementById('profilePanel').classList.remove('is-open');document.getElementById('profilePanel').hidden=true;document.getElementById('accountBtn').setAttribute('aria-expanded','false');document.getElementById('settingsBtn')?.setAttribute('aria-expanded','false');document.getElementById('panel').hidden=true;document.getElementById('profileSearchPanel').hidden=true;document.getElementById('profileSearchBtn').setAttribute('aria-expanded','false');panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('is-open'));btn.setAttribute('aria-expanded','true');search.focus()}
+ btn.addEventListener('click',e=>{e.stopPropagation();panel.hidden?open():close()});
+ closeBtn.addEventListener('click',close);panel.addEventListener('click',e=>e.stopPropagation());
+ document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&e.target!==btn)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
+ const catalog=Array.isArray(window.DozGiftsCatalog)?window.DozGiftsCatalog:[];
+ catalog.forEach(g=>{const o=document.createElement('option');o.value=String(g.i);o.textContent=(g.n||('Подарунок '+g.i));giftSelect.append(o)});
+ async function verifyAdmin(user){
+  hide();if(!user)return;
+  try{
+   const profileSnap=await db.collection('profiles').doc(user.uid).get();
+   const nick=String(profileSnap.data()?.nick||'').trim().toLowerCase();
+   if(profileSnap.exists&&nick==='doz_team_urbex'){adminUid=user.uid;btn.hidden=false}
+  }catch(e){console.warn('Admin verification:',e)}
+ }
+ auth.onAuthStateChanged(verifyAdmin);
+ async function findUsers(){
+  const term=search.value.trim().toLowerCase(),id=++requestNo;results.replaceChildren();targetBox.hidden=true;selected=null;
+  if(term.length<2){setStatus(status,'Введи щонайменше 2 символи');return}
+  setStatus(status,'Шукаю...');
+  try{
+   if(!adminUid||auth.currentUser?.uid!==adminUid)throw new Error('Немає доступу');
+   const snap=await db.collection('profiles').orderBy('nickLower').startAt(term).endAt(term+'\uf8ff').limit(30).get();
+   if(id!==requestNo)return;
+   const found=snap.docs.map(d=>({uid:d.id,...d.data()})).filter(p=>typeof p.nick==='string');
+   setStatus(status,found.length?'Знайдено: '+found.length:'Нікого не знайдено');
+   found.forEach(p=>{const row=document.createElement('button');row.type='button';row.className='profile-search-result';const av=document.createElement('span');av.className='profile-search-avatar';av.textContent=p.avatar||'😀';const nm=document.createElement('span');nm.className='profile-search-name';nm.textContent=p.nick;row.append(av,nm);row.addEventListener('click',()=>choose(p));results.append(row)});
+  }catch(e){setStatus(status,e.message||'Помилка пошуку',true)}
+ }
+ function choose(p){selected=p;targetBox.hidden=false;targetName.replaceChildren();const av=document.createElement('span');av.className='profile-search-avatar';av.textContent=p.avatar||'😀';const nm=document.createElement('span');nm.className='profile-search-name';nm.textContent=p.nick;targetName.append(av,nm);setStatus(actionStatus,'Обрано: '+p.nick);}
+ search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(findUsers,250)});
+ async function assertAdmin(){if(!adminUid||auth.currentUser?.uid!==adminUid)throw new Error('Увійди в акаунт DOZ_TEAM_URBEX.');}
+ giveCoins.addEventListener('click',async()=>{
+  if(!selected)return;const amount=Number(coinsInput.value);
+  if(!Number.isFinite(amount)||amount<=0||amount>1e9){setStatus(actionStatus,'Вкажи суму від 0.001 до 1 000 000 000',true);return}
+  giveCoins.disabled=true;
+  try{await assertAdmin();const ref=db.collection('wallets').doc(selected.uid);await db.runTransaction(async tx=>{const snap=await tx.get(ref),old=Number(snap.data()?.coins??25);if(!Number.isFinite(old))throw new Error('Некоректний баланс');tx.set(ref,{coins:Math.round((old+amount)*1000)/1000},{merge:true})});
+   setStatus(actionStatus,'Видано '+amount+' монет користувачу '+selected.nick);
+  }catch(e){setStatus(actionStatus,'Помилка: '+(e.message||e),true)}finally{giveCoins.disabled=false}
+ });
+ giveGift.addEventListener('click',async()=>{
+  if(!selected)return;const i=Number(giftSelect.value),count=Number(giftCount.value);
+  if(!Number.isInteger(i)||!catalog.some(g=>g.i===i)||!Number.isInteger(count)||count<1||count>100){setStatus(actionStatus,'Перевір тип і кількість подарунків (1–100)',true);return}
+  giveGift.disabled=true;
+  try{await assertAdmin();const col=db.collection('gifts'),existing=await col.where('i','==',i).get();let next=existing.docs.reduce((m,d)=>Math.max(m,Number(d.data()?.n)||0),0)+1;const batch=db.batch(),issued=[];
+   for(let k=0;k<count;k++){const ref=col.doc();const n=next+k;batch.set(ref,{owner:selected.uid,i,n,price:0,at:Date.now()+k});issued.push(n)}
+   await batch.commit();
+   setStatus(actionStatus,'Видано подарунків: '+count+' користувачу '+selected.nick+' (№ '+issued.join(', ')+')');
+  }catch(e){setStatus(actionStatus,'Помилка: '+(e.message||e),true)}finally{giveGift.disabled=false}
+ });
 })();
 </script>
 </body>
